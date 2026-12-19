@@ -1,0 +1,21 @@
+{
+  "managed": {
+    "_synthetic": true,
+    "items": [
+      {
+        "keyword": "studio booking",
+        "volume": 120,
+        "raw_not_exposed": "sample"
+      }
+    ]
+  },
+  "byo": {
+    "_synthetic": true,
+    "items": [
+      {
+        "keyword": "studio booking",
+        "volume": 95
+      }
+    ]
+  }
+}
