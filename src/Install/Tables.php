@@ -5,10 +5,25 @@ declare(strict_types=1);
 namespace Wpistic\Seoistic\Install;
 
 /**
-	 * Custom tables for redirects, the 404 monitor, indexing logs, schema blocks,
-	 * and rank-tracking history.
+ * Custom table setup and lifecycle.
  */
 final class Tables {
+
+	/**
+	 * Names after the site-specific "seoistic_" prefix. Keep this list in
+	 * sync with the CREATE TABLE statements below whenever adding a table:
+	 * the opt-in uninstaller uses it, and the parity test checks both paths.
+	 */
+	public const NAMES = array(
+		'redirects',
+		'log_404',
+		'indexing_log',
+		'schema_blocks',
+		'keywords',
+		'positions',
+		'uptime_monitors',
+		'uptime_checks',
+	);
 
 	public static function create(): void {
 		global $wpdb;
