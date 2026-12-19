@@ -17,6 +17,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Plugin uninstall table regression tests
+      run: |
+        php tests/uninstall-tables.php --preserve
+        php tests/uninstall-tables.php --delete
+
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
 

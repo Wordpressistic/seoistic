@@ -44,8 +44,10 @@ $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'seoistic\\_%
 $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_seoistic\\_transient\\_%' OR option_name LIKE '\\_transient\\_seoistic\\_%' OR option_name LIKE '\\_transient\\_timeout\\_seoistic\\_%'" ); // phpcs:ignore WordPress.DB
 
 if ( $seoistic_delete_data ) {
+	// The plugin autoloader may not be registered during WordPress uninstall.
+	require_once __DIR__ . '/src/Install/Tables.php';
 	$seoistic_prefix = $wpdb->prefix . 'seoistic_';
-	foreach ( array( 'redirects', 'log_404', 'indexing_log', 'schema_blocks', 'keywords', 'positions' ) as $seoistic_table ) {
+	foreach ( \Wpistic\Seoistic\Install\Tables::NAMES as $seoistic_table ) {
 		$wpdb->query( "DROP TABLE IF EXISTS `{$seoistic_prefix}{$seoistic_table}`" ); // phpcs:ignore WordPress.DB
 	}
 	// Orphaned per-post SEO meta: titles, descriptions, keywords, scores, OG images, AEO results.
